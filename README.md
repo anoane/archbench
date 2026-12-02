@@ -160,6 +160,10 @@ are enabled by default.
 nvidia-smi --query-gpu=index,name,uuid,pci.bus_id --format=csv
 ```
 
+The `bench` launcher disables Python bytecode emission before importing the
+local package, so host validation does not leave ignored `__pycache__` files
+in a clean source checkout or initialized submodule.
+
 The workers are `build/bin/archbench_sm80`, `archbench_sm89` and
 `archbench_sm120a`. Match the worker to the selected GPU. `--gpu-uuid` resolves
 the full UUID among CUDA-visible devices and keeps peer GPUs visible for P2P

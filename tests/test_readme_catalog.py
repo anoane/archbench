@@ -21,6 +21,13 @@ class ReadmeCatalogTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         expected = CATALOG.replaced_readme(readme, CATALOG.render_block())
         self.assertEqual(readme, expected)
+        launcher = (ROOT / "bench").read_text(encoding="utf-8")
+        bytecode_gate = "sys.dont_write_bytecode = True"
+        self.assertIn(bytecode_gate, launcher)
+        self.assertLess(
+            launcher.index(bytecode_gate),
+            launcher.index("from archbench.cli import main"),
+        )
 
     def test_catalog_is_complete_and_names_every_family(self):
         records, total = CATALOG.inventory()

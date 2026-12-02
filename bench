@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from pathlib import Path
 import sys
+
+# Keep source-release validation and ordinary CLI use from dirtying an
+# initialized Git submodule with ignored __pycache__ artifacts.
+sys.dont_write_bytecode = True
+
+from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent / "python"))
 from archbench.cli import main
 raise SystemExit(main())
